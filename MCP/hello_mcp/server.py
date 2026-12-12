@@ -53,6 +53,7 @@ def is_even(number: int) -> bool:
     """Check whether a number is even."""
     return number % 2 == 0
 
+@mcp.tool()
 def multiplication_table(number: int):
 
     table = []
@@ -67,18 +68,45 @@ def multiplication_table(number: int):
 
 @mcp.tool()
 def number_factors(number: int):
+    factors = []
+
+    for i in range(1, number + 1):
+        if number % i == 0:
+            factors.append(i)
+
+    return factors
+
+# RESOURCE 1: Mathematical Formulas
+@mcp.tool()
+def number_factors(number: int) -> list[int]:
+    """Find all factors of a positive integer."""
+
+    if number <= 0:
+        raise ValueError("Please enter a positive integer.")
 
     factors = []
 
     for i in range(1, number + 1):
-
         if number % i == 0:
-
             factors.append(i)
 
-    return factorse
+    return factors
 
-# RESOURCE 1: Mathematical Formulas
+@mcp.tool()
+def number_factors(number: int) -> list[int]:
+    """Find all factors of a positive integer."""
+
+    if number <= 0:
+        raise ValueError("Please enter a positive integer.")
+
+    factors = []
+
+    for i in range(1, number + 1):
+        if number % i == 0:
+            factors.append(i)
+
+    return factors
+
 
 @mcp.resource("math://formulas")
 def mathematical_formulas() -> str:
@@ -141,6 +169,7 @@ def math_quiz(difficulty: str = "easy") -> str:
     return f"""
     Generate five mathematics questions.
     Difficulty: {difficulty}
+
     """
 
 
